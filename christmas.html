@@ -25,6 +25,14 @@ svg{width:100%;max-width:20rem}
 .flake{position:fixed;top:-2rem;pointer-events:none;animation:f 8s linear infinite}
 @keyframes f{to{transform:translateY(110vh)}}
 [hidden]{display:none!important}
+
+body{background:linear-gradient(160deg,#ffe3ee,#eadcff 50%,#d9f1ff);color:#4a3558;font-family:Quicksand,system-ui,sans-serif}
+h1{color:#b0478a}
+.card{background:#ffffffb8;box-shadow:0 10px 30px #9a6fb033;border-radius:26px}
+input,select,textarea{border:2px solid #e8c8ee;border-radius:16px}
+button{background:linear-gradient(135deg,#c2559a,#8a6ad0);border-radius:99px;box-shadow:0 5px 14px #9a6fb040}
+#gifts button{color:#4a3558;box-shadow:none}
+.flake{color:#fff;text-shadow:0 0 4px #8a6ad0}
 </style></head><body><main>
 <h1>🎄 My Christmas Tree</h1>
 <div id="auth" class="card" hidden><input id="un" maxlength="20" placeholder="Name (letters and numbers)"><input id="pw" type="password" placeholder="Password (6+ characters)"><button id="up">Make your own tree</button><button id="in">Log in</button></div>
@@ -58,16 +66,23 @@ if(config.apiKey==="PASTE"){document.querySelector('main').append('Setup needed:
 firebase.initializeApp(config);
 const auth=firebase.auth(),db=firebase.firestore();
 const param=new URLSearchParams(location.search).get('tree');
-const def={color:'#1f8a4c',balls:'#e63950',topper:'⭐',lights:'#ffe566',snow:'on'};
+const def={color:'#9fd8b4',balls:'#ff9ebb',topper:'⭐',lights:'#ffe566',snow:'on'};
 let openAt=new Date('2027-01-01T00:00'),stops=[],owner=false,treeId;
 const say=t=>$('msg').textContent=t;
 const fail=e=>alert(e.message);
 function draw(t){
- const dots=[[100,60],[82,95],[120,100],[68,138],[105,135],[138,142],[55,180],[95,175],[130,182]];
- $('tree').innerHTML='<svg viewBox="0 0 200 230"><rect x="88" y="195" width="24" height="30" fill="#7a4a2b"/><g class="g"><path d="M100 25 145 95H55z"/><path d="M100 60 165 148H35z"/><path d="M100 100 185 200H15z"/></g><text x="100" y="35" font-size="28" text-anchor="middle"></text></svg>';
- const s=$('tree').firstChild;s.querySelector('.g').setAttribute('fill',t.color);s.querySelector('text').textContent=t.topper;
+ const tier=(top,bot,w)=>{let d=`M100 ${top} C${100+w*.25} ${top+(bot-top)*.5} ${100+w*.6} ${bot-12} ${100+w} ${bot}`;
+  const n=6,st=2*w/n;for(let i=0;i<n;i++){const x=100+w-st*i;d+=` Q${x-st/2} ${bot+(i%2?9:14)} ${x-st} ${bot}`}
+  return d+` C${100-w*.6} ${bot-12} ${100-w*.25} ${top+(bot-top)*.5} 100 ${top}Z`};
+ const tiers=[[115,208,88],[82,170,76],[54,132,62],[32,94,46]];
+ let h='<svg viewBox="0 0 200 250"><defs><linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#245" stop-opacity=".28"/></linearGradient><radialGradient id="gl" cx=".35" cy=".3"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></radialGradient></defs><ellipse cx="100" cy="240" rx="75" ry="8" fill="#7a5c8a" opacity=".18"/><rect x="90" y="200" width="20" height="28" rx="4" fill="#b98a70"/><path d="M76 220h48l-6 22H82z" fill="#f4b6c2"/>';
+ tiers.forEach(([a,b,w])=>{const d=tier(a,b,w);h+=`<path d="${d}" class="g"/><path d="${d}" fill="url(#sh)"/>`});
+ h+='<path d="M72 78Q100 100 128 82M58 118Q100 150 143 120M45 156Q105 196 160 160" fill="none" stroke="#fff3c4" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 6"/><text x="100" y="42" font-size="30" text-anchor="middle"></text></svg>';
+ $('tree').innerHTML=h;
+ const s=$('tree').firstChild;s.querySelectorAll('.g').forEach(p=>p.setAttribute('fill',t.color));s.querySelector('text').textContent=t.topper;
  const dot=(x,y,r,c,k)=>{const e=document.createElementNS(s.namespaceURI,'circle');e.setAttribute('cx',x);e.setAttribute('cy',y);e.setAttribute('r',r);e.setAttribute('fill',c);if(k)e.setAttribute('class',k);s.append(e)};
- dots.forEach(([x,y])=>{dot(x,y,7,t.balls);if(t.lights!=='none')dot(x+16,y+8,3,t.lights,'lt')});
+ [[92,66],[116,84],[78,108],[108,116],[132,126],[62,148],[96,152],[126,166],[48,190],[84,192],[118,196],[152,188]].forEach(([x,y])=>{dot(x,y,7,t.balls);dot(x,y,7,'url(#gl)')});
+ if(t.lights!=='none')[[104,58],[84,88],[124,102],[66,128],[94,132],[122,146],[78,170],[146,158],[64,196],[102,178],[136,198]].forEach(([x,y])=>{dot(x,y,6,t.lights+'55','lt');dot(x,y,2.5,t.lights,'lt')});
  document.querySelectorAll('.flake').forEach(e=>e.remove());
  if(t.snow==='on')for(let i=0;i<25;i++){const f=document.createElement('span');f.className='flake';f.textContent='❄';f.style.left=Math.random()*100+'vw';f.style.animationDelay=-Math.random()*8+'s';document.body.append(f)}
 }
@@ -119,6 +134,15 @@ $('drop').onclick=async()=>{
  try{await w.commit();$('text').value='';say('Your gift is under the tree! 🎁')}catch(e){fail(e)}
  $('drop').disabled=false;
 };
+Object.keys(def).forEach(k=>$(k).oninput=()=>draw(Object.fromEntries(Object.keys(def).map(i=>[i,$(i).value]))));
+const palette=['#d62f55','#ff7ab6','#8e44ad','#2e6fdb','#1f8a4c','#ffd166','#ff7a1a','#ffffff'];
+['color','balls','box','ribbon'].forEach(id=>{
+ const row=document.createElement('div');row.style.cssText='display:flex;gap:6px;justify-content:center;flex-wrap:wrap';
+ (id==='color'?['#9fd8b4','#c3e6a1','#a8e0e0','#b5d0ff','#d3c0f9','#f9c4d9','#ffd3b6','#f4f1ff']:palette).forEach(c=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Color '+c);
+  b.style.cssText='width:32px;height:32px;padding:0;border-radius:50%;border:2px solid #fff;background:'+c;
+  b.onclick=()=>{$(id).value=c;$(id).dispatchEvent(new Event('input'))};row.append(b)});
+ $(id).parentElement.after(row);
+});
 $('save').onclick=async()=>{const t={};Object.keys(def).forEach(k=>t[k]=$(k).value);try{await db.doc('trees/'+treeId).update(t);say('Saved!')}catch(e){fail(e)}};
 $('share').onclick=()=>{const l=location.origin+location.pathname+'?tree='+treeId;navigator.clipboard.writeText(l).then(()=>say('Link copied!'),()=>say(l))};
 $('setdate').onclick=async()=>{const d=new Date($('date').value);if(isNaN(d))return;try{await db.doc('settings/main').set({openAt:d});say('Date saved!')}catch(e){fail(e)}};
