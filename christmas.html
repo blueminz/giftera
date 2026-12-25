@@ -1,4 +1,9 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My Christmas Tree</title>
 <style>
 body{margin:0;background:linear-gradient(#0c1633,#2a1b4a);min-height:100vh;color:#fff;font:16px system-ui,sans-serif;text-align:center}
@@ -14,18 +19,28 @@ svg{width:100%;max-width:20rem}
 @keyframes b{to{opacity:.2}}
 #gifts{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem}
 #gifts button{width:6rem;background:none}
-.box{width:4.5rem;height:3.8rem;margin:1.2rem auto .3rem;border-radius:8px;position:relative;background:linear-gradient(90deg,#0000 42%,var(--r) 0 58%,#0000 0),var(--mat,linear-gradient(#0000,#0000)),var(--pat,linear-gradient(#0000,#0000)),var(--b);background-size:auto,auto,var(--ps,auto),auto}
-.box:before{content:"🎀";position:absolute;top:-1.4rem;left:0;right:0}
-.stripes{--pat:repeating-linear-gradient(45deg,#fff6 0 8px,#0000 0 18px)}
-.dots{--pat:radial-gradient(#fffc 22%,#0000 25%);--ps:16px 16px}
-.checks{--pat:repeating-conic-gradient(#fff5 0 25%,#0000 0 50%);--ps:24px 24px}
-.glossy{--mat:linear-gradient(115deg,#0000 20%,#fffb 32%,#0000 45%)}
-.velvet{--mat:radial-gradient(#fff3,#0009)}
-.metallic{--mat:linear-gradient(100deg,#0005,#fff9 25%,#0004 50%,#fff8 75%,#0005)}
+.box{--gift-width:4.5rem;--gift-height:3.8rem;width:var(--gift-width);height:var(--gift-height);margin:1.55rem auto .7rem;border:1px solid #ffffffa8;border-radius:10px;position:relative;isolation:isolate;overflow:visible;background-color:var(--b);background-image:linear-gradient(90deg,transparent 41%,var(--r) 41% 59%,transparent 59%),linear-gradient(0deg,transparent 41%,var(--r) 41% 57%,transparent 57%),var(--mat,linear-gradient(135deg,#ffffff28,#00000018)),var(--pat,linear-gradient(transparent,transparent)),linear-gradient(145deg,#ffffff45,transparent 38%,#00000020);background-size:auto,auto,auto,var(--ps,auto),auto;box-shadow:inset 5px 5px 10px #ffffff35,inset -7px -8px 13px #00000020,0 9px 16px #68446b35;transition:transform .2s ease,filter .2s ease}
+.box:hover{transform:translateY(-2px);filter:saturate(1.08)}
+.box .gift-lid{position:absolute;z-index:2;left:-4px;right:-4px;top:-7px;height:17px;border:1px solid #ffffff80;border-radius:6px;background:linear-gradient(180deg,#ffffff70,transparent 48%),linear-gradient(100deg,#ffffff30,var(--b) 55%,#00000018);box-shadow:0 3px 5px #00000025,inset 0 2px 3px #ffffff55}
+.box .gift-bow{position:absolute;z-index:4;top:-25px;left:50%;width:12px;height:11px;transform:translateX(-50%);border-radius:45%;background:linear-gradient(135deg,#ffffff95,var(--r) 45%,#00000020);box-shadow:0 2px 3px #00000025}
+.box .gift-bow:before,.box .gift-bow:after{content:"";position:absolute;top:-3px;width:19px;height:15px;border:4px solid var(--r);border-radius:90% 18% 80% 18%;background:linear-gradient(135deg,#ffffff85,transparent 58%);box-shadow:inset 0 1px 2px #ffffff70,0 2px 3px #00000018}
+.box .gift-bow:before{right:5px;transform:rotate(24deg)}
+.box .gift-bow:after{left:5px;transform:scaleX(-1) rotate(24deg)}
+.box .gift-shine{position:absolute;z-index:1;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 18%,#ffffff38 32%,transparent 48%);mix-blend-mode:screen}
+.box.shape-square{--gift-width:4rem;--gift-height:4rem;border-radius:9px}
+.box.shape-flat{--gift-width:5rem;--gift-height:2.65rem;border-radius:9px}
+.box.shape-tall{--gift-width:3.45rem;--gift-height:4.8rem;border-radius:8px}
+.box.shape-round{--gift-width:4.1rem;--gift-height:3.8rem;border-radius:48% / 30%;background-image:linear-gradient(90deg,transparent 41%,var(--r) 41% 59%,transparent 59%),linear-gradient(0deg,transparent 41%,var(--r) 41% 57%,transparent 57%),radial-gradient(ellipse at 50% 0%,#ffffff50,transparent 58%),var(--mat,linear-gradient(135deg,#ffffff28,#00000018)),var(--pat,linear-gradient(transparent,transparent)),linear-gradient(145deg,#ffffff45,transparent 38%,#00000020)}
+.box.shape-pillow{--gift-width:4.8rem;--gift-height:3.25rem;border-radius:48% / 28%}
+.stripes{--pat:repeating-linear-gradient(45deg,#fff6 0 7px,#0000 7px 16px)}
+.dots{--pat:radial-gradient(#fffc 22%,#0000 25%);--ps:15px 15px}
+.checks{--pat:repeating-conic-gradient(#fff5 0 25%,#0000 0 50%);--ps:22px 22px}
+.glossy{--mat:linear-gradient(115deg,#ffffff05 15%,#ffffffa8 31%,#ffffff12 45%,#00000012 72%,#ffffff30)}
+.velvet{--mat:radial-gradient(ellipse at 30% 20%,#ffffff55,transparent 48%),linear-gradient(135deg,#ffffff10,#00000038)}
+.metallic{--mat:linear-gradient(100deg,#00000035,#ffffffb8 23%,#00000025 48%,#ffffffa8 75%,#00000035)}
 .flake{position:fixed;top:-2rem;pointer-events:none;animation:f 8s linear infinite}
 @keyframes f{to{transform:translateY(110vh)}}
 [hidden]{display:none!important}
-
 body{background:linear-gradient(160deg,#ffe3ee,#eadcff 50%,#d9f1ff);color:#4a3558;font-family:Quicksand,system-ui,sans-serif}
 h1{color:#b0478a}
 .card{background:#ffffffb8;box-shadow:0 10px 30px #9a6fb033;border-radius:26px}
@@ -33,36 +48,107 @@ input,select,textarea{border:2px solid #e8c8ee;border-radius:16px}
 button{background:linear-gradient(135deg,#c2559a,#8a6ad0);border-radius:99px;box-shadow:0 5px 14px #9a6fb040}
 #gifts button{color:#4a3558;box-shadow:none}
 .flake{color:#fff;text-shadow:0 0 4px #8a6ad0}
-</style></head><body><main>
+</style>
+</head>
+<body>
+<main>
 <h1>🎄 My Christmas Tree</h1>
-<div id="auth" class="card" hidden><input id="un" maxlength="20" placeholder="Name (letters and numbers)"><input id="pw" type="password" placeholder="Password (6+ characters)"><button id="up">Make your own tree</button><button id="in">Log in</button></div>
+<div id="auth" class="card" hidden>
+<input id="un" maxlength="20" placeholder="Name (letters and numbers)">
+<input id="pw" type="password" placeholder="Password (6+ characters)">
+<button id="up">Make your own tree</button>
+<button id="in">Log in</button>
+</div>
 <div id="view" hidden>
-<h2 id="title"></h2><p id="count"></p><div id="tree"></div><div id="gifts"></div><p id="msg" role="status" style="white-space:pre-wrap"></p>
-<div id="send" class="card" hidden><h3>Send a gift</h3><div class="box" id="prev"></div>
+<h2 id="title"></h2>
+<p id="count"></p>
+<div id="tree"></div>
+<div id="gifts"></div>
+<p id="msg" role="status" style="white-space:pre-wrap"></p>
+<div id="send" class="card" hidden>
+<h3>Send a gift</h3>
+<div class="box" id="prev"></div>
 <input id="from" maxlength="30" placeholder="Your name">
-<label>Box color<input type="color" id="box" value="#d62f55"></label><label>Ribbon color<input type="color" id="ribbon" value="#ffd166"></label>
-<select id="design"><option value="plain">Plain</option><option value="stripes">Stripes</option><option value="dots">Polka dots</option><option value="checks">Checks</option></select>
-<select id="mat"><option value="matte">Matte</option><option value="glossy">Glossy</option><option value="velvet">Velvet</option><option value="metallic">Metallic</option></select>
-<textarea id="text" rows="4" maxlength="600" placeholder="Your message"></textarea><button id="drop">Put under the tree</button></div>
-<div id="own" class="card" hidden><h3>Decorate your tree</h3>
-<label>Tree color<input type="color" id="color"></label><label>Ball color<input type="color" id="balls"></label>
-<label>Topper<select id="topper"><option>⭐</option><option>👼</option><option>❄️</option><option>🎀</option></select></label>
-<label>Lights<select id="lights"><option value="#ffe566">Warm</option><option value="#7fdcff">Blue</option><option value="#ff8fd8">Pink</option><option value="none">Off</option></select></label>
-<label>Snow<select id="snow"><option value="on">On</option><option value="off">Off</option></select></label>
-<button id="save">Save tree</button><button id="share">Copy my tree link</button></div>
+<label>Box color<input type="color" id="box" value="#d62f55"></label>
+<label>Ribbon color<input type="color" id="ribbon" value="#ffd166"></label>
+<label>Gift box shape
+<select id="shape">
+<option value="square">Classic square</option>
+<option value="flat">Flat and wide</option>
+<option value="tall">Tall and slim</option>
+<option value="round">Round drum</option>
+<option value="pillow">Soft pillow box</option>
+</select>
+</label>
+<label>Wrapping pattern
+<select id="design">
+<option value="plain">Plain</option>
+<option value="stripes">Stripes</option>
+<option value="dots">Polka dots</option>
+<option value="checks">Checks</option>
+</select>
+</label>
+<label>Wrapping finish
+<select id="mat">
+<option value="matte">Matte</option>
+<option value="glossy">Glossy</option>
+<option value="velvet">Velvet</option>
+<option value="metallic">Metallic</option>
+</select>
+</label>
+<textarea id="text" rows="4" maxlength="600" placeholder="Your message"></textarea>
+<button id="drop">Put under the tree</button>
+</div>
+<div id="own" class="card" hidden>
+<h3>Decorate your tree</h3>
+<label>Tree color<input type="color" id="color"></label>
+<label>Ball color<input type="color" id="balls"></label>
+<label>Topper
+<select id="topper">
+<option>⭐</option><option>👼</option><option>❄️</option><option>🎀</option>
+</select>
+</label>
+<label>Lights
+<select id="lights">
+<option value="#ffe566">Warm</option>
+<option value="#7fdcff">Blue</option>
+<option value="#ff8fd8">Pink</option>
+<option value="none">Off</option>
+</select>
+</label>
+<label>Snow
+<select id="snow">
+<option value="on">On</option>
+<option value="off">Off</option>
+</select>
+</label>
+<button id="save">Save tree</button>
+<button id="share">Copy my tree link</button>
+<input id="sharelink" type="text" readonly hidden aria-label="Your shareable tree link">
+</div>
 <button id="out" hidden>Log out</button>
-<div id="admin" class="card" hidden><label>Opening date for all trees<input type="datetime-local" id="date"></label><button id="setdate">Save date</button></div>
-</div></main>
+<div id="admin" class="card" hidden>
+<label>Opening date for all trees<input type="datetime-local" id="date"></label>
+<button id="setdate">Save date</button>
+</div>
+</div>
+</main>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-firestore-compat.js"></script>
 <script>
-// 1) Paste your Firebase config here
-const config={apiKey:"AIzaSyBZyW7X5ygfUZQ9o-yZh4LIArrz-C_SjR4",authDomain:"minzitto.firebaseapp.com",projectId:"minzitto",appId:"1:539650692198:web:84e69f95cd1fde20ac09a7"};
-// 2) Paste your own user ID here (and in the rules)
+const config={
+apiKey:"AIzaSyBZyW7X5ygfUZQ9o-yZh4LIArrz-C_SjR4",
+authDomain:"minzitto.firebaseapp.com",
+projectId:"minzitto",
+appId:"1:539650692198:web:84e69f95cd1fde20ac09a7"
+};
 const ADMIN_UID="LNWgq9KBPBflkM880Nfl998fzvb2";
 const $=i=>document.getElementById(i);
-if(config.apiKey==="PASTE"){document.querySelector('main').append('Setup needed: paste your Firebase config into index.html.');throw 0}
+if(config.apiKey==="PASTE"){
+document.querySelector('main').append('Setup needed: paste your Firebase config into index.html.');
+throw 0;
+}
 firebase.initializeApp(config);
 const auth=firebase.auth(),db=firebase.firestore();
 const param=new URLSearchParams(location.search).get('tree');
@@ -70,80 +156,232 @@ const def={color:'#9fd8b4',balls:'#ff9ebb',topper:'⭐',lights:'#ffe566',snow:'o
 let openAt=new Date('2027-01-01T00:00'),stops=[],owner=false,treeId;
 const say=t=>$('msg').textContent=t;
 const fail=e=>alert(e.message);
+
 function draw(t){
- const tier=(top,bot,w)=>{let d=`M100 ${top} C${100+w*.25} ${top+(bot-top)*.5} ${100+w*.6} ${bot-12} ${100+w} ${bot}`;
-  const n=6,st=2*w/n;for(let i=0;i<n;i++){const x=100+w-st*i;d+=` Q${x-st/2} ${bot+(i%2?9:14)} ${x-st} ${bot}`}
-  return d+` C${100-w*.6} ${bot-12} ${100-w*.25} ${top+(bot-top)*.5} 100 ${top}Z`};
- const tiers=[[115,208,88],[82,170,76],[54,132,62],[32,94,46]];
- let h='<svg viewBox="0 0 200 250"><defs><linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#245" stop-opacity=".28"/></linearGradient><radialGradient id="gl" cx=".35" cy=".3"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></radialGradient></defs><ellipse cx="100" cy="240" rx="75" ry="8" fill="#7a5c8a" opacity=".18"/><rect x="90" y="200" width="20" height="28" rx="4" fill="#b98a70"/><path d="M76 220h48l-6 22H82z" fill="#f4b6c2"/>';
- tiers.forEach(([a,b,w])=>{const d=tier(a,b,w);h+=`<path d="${d}" class="g"/><path d="${d}" fill="url(#sh)"/>`});
- h+='<path d="M72 78Q100 100 128 82M58 118Q100 150 143 120M45 156Q105 196 160 160" fill="none" stroke="#fff3c4" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 6"/><text x="100" y="42" font-size="30" text-anchor="middle"></text></svg>';
- $('tree').innerHTML=h;
- const s=$('tree').firstChild;s.querySelectorAll('.g').forEach(p=>p.setAttribute('fill',t.color));s.querySelector('text').textContent=t.topper;
- const dot=(x,y,r,c,k)=>{const e=document.createElementNS(s.namespaceURI,'circle');e.setAttribute('cx',x);e.setAttribute('cy',y);e.setAttribute('r',r);e.setAttribute('fill',c);if(k)e.setAttribute('class',k);s.append(e)};
- [[92,66],[116,84],[78,108],[108,116],[132,126],[62,148],[96,152],[126,166],[48,190],[84,192],[118,196],[152,188]].forEach(([x,y])=>{dot(x,y,7,t.balls);dot(x,y,7,'url(#gl)')});
- if(t.lights!=='none')[[104,58],[84,88],[124,102],[66,128],[94,132],[122,146],[78,170],[146,158],[64,196],[102,178],[136,198]].forEach(([x,y])=>{dot(x,y,6,t.lights+'55','lt');dot(x,y,2.5,t.lights,'lt')});
- document.querySelectorAll('.flake').forEach(e=>e.remove());
- if(t.snow==='on')for(let i=0;i<25;i++){const f=document.createElement('span');f.className='flake';f.textContent='❄';f.style.left=Math.random()*100+'vw';f.style.animationDelay=-Math.random()*8+'s';document.body.append(f)}
+const tier=(top,bot,w)=>{
+let d=`M100 ${top} C${100+w*.25} ${top+(bot-top)*.5} ${100+w*.6} ${bot-12} ${100+w} ${bot}`;
+const n=6,st=2*w/n;
+for(let i=0;i<n;i++){
+const x=100+w-st*i;
+d+=` Q${x-st/2} ${bot+(i%2?9:14)} ${x-st} ${bot}`;
 }
-const look=(e,g)=>{e.className='box '+g.design+' '+g.mat;e.style.setProperty('--b',g.box);e.style.setProperty('--r',g.ribbon)};
-const gift=()=>({box:$('box').value,ribbon:$('ribbon').value,design:$('design').value,mat:$('mat').value});
-['box','ribbon','design','mat'].forEach(i=>$(i).oninput=()=>look($('prev'),gift()));look($('prev'),gift());
-function count(){const d=Math.ceil((openAt-Date.now())/36e5);$('count').textContent=d>0?`Gifts open ${openAt.toLocaleString()} (${Math.floor(d/24)}d ${d%24}h left)`:'Gifts are open! 🎉'}
-db.doc('settings/main').onSnapshot(s=>{if(s.exists)openAt=s.data().openAt.toDate();count()},fail);
-setInterval(count,60000);
-auth.onAuthStateChanged(u=>{
- stops.forEach(f=>f());stops=[];
- treeId=param||(u&&u.uid);owner=!!u&&u.uid===treeId;
- $('auth').hidden=!!u||!!param;$('view').hidden=!treeId;
- $('send').hidden=!param||owner;$('own').hidden=!owner;
- $('out').hidden=!u;$('admin').hidden=!u||u.uid!==ADMIN_UID;
- if(!treeId)return;
- stops.push(db.doc('trees/'+treeId).onSnapshot(s=>{
-  if(!s.exists){$('title').textContent='Tree not found';return}
-  const t={...def,...s.data()};$('title').textContent=t.name+'’s tree';draw(t);
-  if(owner)Object.keys(def).forEach(k=>$(k).value=t[k]);
- },fail));
- stops.push(db.collection(`trees/${treeId}/gifts`).orderBy('at').onSnapshot(q=>{
-  $('gifts').textContent='';
-  q.forEach(d=>{const g=d.data(),b=document.createElement('button'),x=document.createElement('div');look(x,g);b.append(x,g.from);
-   b.onclick=async()=>{
-    if(!owner)return say('Only the tree owner can read this.');
-    try{const m=await db.doc(`trees/${treeId}/messages/${d.id}`).get();say(g.from+' says:\n'+m.data().text)}
-    catch(e){say('Still wrapped! It opens on '+openAt.toLocaleString())}
-   };$('gifts').append(b)});
- },fail));
+return d+` C${100-w*.6} ${bot-12} ${100-w*.25} ${top+(bot-top)*.5} 100 ${top}Z`;
+};
+const tiers=[[115,208,88],[82,170,76],[54,132,62],[32,94,46]];
+let h='<svg viewBox="0 0 200 250"><defs><linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#245" stop-opacity=".28"/></linearGradient><radialGradient id="gl" cx=".35" cy=".3"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></radialGradient></defs><ellipse cx="100" cy="240" rx="75" ry="8" fill="#7a5c8a" opacity=".18"/><rect x="90" y="200" width="20" height="28" rx="4" fill="#b98a70"/><path d="M76 220h48l-6 22H82z" fill="#f4b6c2"/>';
+tiers.forEach(([a,b,w])=>{
+const d=tier(a,b,w);
+h+=`<path d="${d}" class="g"/><path d="${d}" fill="url(#sh)"/>`;
 });
+h+='<path d="M72 78Q100 100 128 82M58 118Q100 150 143 120M45 156Q105 196 160 160" fill="none" stroke="#fff3c4" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 6"/><text x="100" y="42" font-size="30" text-anchor="middle"></text></svg>';
+$('tree').innerHTML=h;
+const s=$('tree').firstChild;
+s.querySelectorAll('.g').forEach(p=>p.setAttribute('fill',t.color));
+s.querySelector('text').textContent=t.topper;
+const dot=(x,y,r,c,k)=>{
+const e=document.createElementNS(s.namespaceURI,'circle');
+e.setAttribute('cx',x);e.setAttribute('cy',y);e.setAttribute('r',r);
+e.setAttribute('fill',c);
+if(k)e.setAttribute('class',k);
+s.append(e);
+};
+[[92,66],[116,84],[78,108],[108,116],[132,126],[62,148],[96,152],[126,166],[48,190],[84,192],[118,196],[152,188]].forEach(([x,y])=>{
+dot(x,y,7,t.balls);dot(x,y,7,'url(#gl)');
+});
+if(t.lights!=='none'){
+[[104,58],[84,88],[124,102],[66,128],[94,132],[122,146],[78,170],[146,158],[64,196],[102,178],[136,198]].forEach(([x,y])=>{
+dot(x,y,6,t.lights+'55','lt');dot(x,y,2.5,t.lights,'lt');
+});
+}
+document.querySelectorAll('.flake').forEach(e=>e.remove());
+if(t.snow==='on'){
+for(let i=0;i<25;i++){
+const f=document.createElement('span');
+f.className='flake';f.textContent='❄';
+f.style.left=Math.random()*100+'vw';
+f.style.animationDelay=-Math.random()*8+'s';
+document.body.append(f);
+}
+}
+}
+
+const look=(e,g)=>{
+e.className='box shape-'+(g.shape||'square')+' '+(g.design||'plain')+' '+(g.mat||'matte');
+e.style.setProperty('--b',g.box||'#d62f55');
+e.style.setProperty('--r',g.ribbon||'#ffd166');
+e.innerHTML='<span class="gift-lid"></span><span class="gift-bow"></span><span class="gift-shine"></span>';
+};
+const gift=()=>({
+box:$('box').value,
+ribbon:$('ribbon').value,
+shape:$('shape').value,
+design:$('design').value,
+mat:$('mat').value
+});
+['box','ribbon','shape','design','mat'].forEach(i=>$(i).oninput=()=>look($('prev'),gift()));
+look($('prev'),gift());
+
+function count(){
+const d=Math.ceil((openAt-Date.now())/36e5);
+$('count').textContent=d>0?
+`Gifts open ${openAt.toLocaleString()} (${Math.floor(d/24)}d ${d%24}h left)`:
+'Gifts are open! 🎉';
+}
+
+db.doc('settings/main').onSnapshot(s=>{
+if(s.exists)openAt=s.data().openAt.toDate();
+count();
+},fail);
+setInterval(count,60000);
+
+auth.onAuthStateChanged(u=>{
+stops.forEach(f=>f());
+stops=[];
+treeId=param||(u&&u.uid);
+owner=!!u&&u.uid===treeId;
+$('auth').hidden=!!u||!!param;
+$('view').hidden=!treeId;
+$('send').hidden=!param||owner;
+$('own').hidden=!owner;
+$('out').hidden=!u;
+$('admin').hidden=!u||u.uid!==ADMIN_UID;
+if(!treeId)return;
+
+stops.push(db.doc('trees/'+treeId).onSnapshot(s=>{
+if(!s.exists){$('title').textContent='Tree not found';return;}
+const t={...def,...s.data()};
+$('title').textContent=t.name+'’s tree';
+draw(t);
+if(owner)Object.keys(def).forEach(k=>$(k).value=t[k]);
+},fail));
+
+stops.push(db.collection(`trees/${treeId}/gifts`).orderBy('at').onSnapshot(q=>{
+$('gifts').textContent='';
+q.forEach(d=>{
+const g=d.data(),b=document.createElement('button'),x=document.createElement('div');
+look(x,g);b.append(x,g.from);
+b.onclick=async()=>{
+if(!owner)return say('Only the tree owner can read this.');
+try{
+const m=await db.doc(`trees/${treeId}/messages/${d.id}`).get();
+say(g.from+' says:\n'+m.data().text);
+}catch(e){
+say('Still wrapped! It opens on '+openAt.toLocaleString());
+}
+};
+$('gifts').append(b);
+});
+},fail));
+});
+
 const login=async create=>{
- const n=$('un').value.trim().toLowerCase(),p=$('pw').value;
- if(!/^[a-z0-9]{3,20}$/.test(n))return alert('Use 3 to 20 letters or numbers, no spaces.');
- const mail=n+'@mytree.example';
- try{
-  if(create){const c=await auth.createUserWithEmailAndPassword(mail,p);await db.doc('trees/'+c.user.uid).set({name:n,...def});location.reload()}
-  else await auth.signInWithEmailAndPassword(mail,p);
- }catch(e){fail(e)}
+const n=$('un').value.trim().toLowerCase(),p=$('pw').value;
+if(!/^[a-z0-9]{3,20}$/.test(n))return alert('Use 3 to 20 letters or numbers, no spaces.');
+const mail=n+'@mytree.example';
+try{
+if(create){
+const c=await auth.createUserWithEmailAndPassword(mail,p);
+await db.doc('trees/'+c.user.uid).set({name:n,...def});
+location.reload();
+}else{
+await auth.signInWithEmailAndPassword(mail,p);
+}
+}catch(e){fail(e);}
 };
-$('up').onclick=()=>login(true);$('in').onclick=()=>login(false);$('out').onclick=()=>auth.signOut();
+$('up').onclick=()=>login(true);
+$('in').onclick=()=>login(false);
+$('out').onclick=()=>auth.signOut();
+
 $('drop').onclick=async()=>{
- const from=$('from').value.trim(),text=$('text').value.trim();
- if(!from||!text)return alert('Write your name and a message.');
- const g=db.collection(`trees/${treeId}/gifts`).doc(),w=db.batch();
- w.set(g,{...gift(),from,at:firebase.firestore.FieldValue.serverTimestamp()});
- w.set(db.doc(`trees/${treeId}/messages/${g.id}`),{text});
- $('drop').disabled=true;
- try{await w.commit();$('text').value='';say('Your gift is under the tree! 🎁')}catch(e){fail(e)}
- $('drop').disabled=false;
+const from=$('from').value.trim(),text=$('text').value.trim();
+if(!from||!text)return alert('Write your name and a message.');
+const g=db.collection(`trees/${treeId}/gifts`).doc(),w=db.batch();
+w.set(g,{...gift(),from,at:firebase.firestore.FieldValue.serverTimestamp()});
+w.set(db.doc(`trees/${treeId}/messages/${g.id}`),{text});
+$('drop').disabled=true;
+try{
+await w.commit();
+$('text').value='';
+say('Your gift is under the tree! 🎁');
+}catch(e){fail(e);}
+$('drop').disabled=false;
 };
-Object.keys(def).forEach(k=>$(k).oninput=()=>draw(Object.fromEntries(Object.keys(def).map(i=>[i,$(i).value]))));
+
+Object.keys(def).forEach(k=>$(k).oninput=()=>draw(
+Object.fromEntries(Object.keys(def).map(i=>[i,$(i).value]))
+));
+
 const palette=['#d62f55','#ff7ab6','#8e44ad','#2e6fdb','#1f8a4c','#ffd166','#ff7a1a','#ffffff'];
 ['color','balls','box','ribbon'].forEach(id=>{
- const row=document.createElement('div');row.style.cssText='display:flex;gap:6px;justify-content:center;flex-wrap:wrap';
- (id==='color'?['#9fd8b4','#c3e6a1','#a8e0e0','#b5d0ff','#d3c0f9','#f9c4d9','#ffd3b6','#f4f1ff']:palette).forEach(c=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Color '+c);
-  b.style.cssText='width:32px;height:32px;padding:0;border-radius:50%;border:2px solid #fff;background:'+c;
-  b.onclick=()=>{$(id).value=c;$(id).dispatchEvent(new Event('input'))};row.append(b)});
- $(id).parentElement.after(row);
+const row=document.createElement('div');
+row.style.cssText='display:flex;gap:6px;justify-content:center;flex-wrap:wrap';
+(id==='color'?
+['#9fd8b4','#c3e6a1','#a8e0e0','#b5d0ff','#d3c0f9','#f9c4d9','#ffd3b6','#f4f1ff']:
+palette).forEach(c=>{
+const b=document.createElement('button');
+b.type='button';
+b.setAttribute('aria-label','Color '+c);
+b.style.cssText='width:32px;height:32px;padding:0;border-radius:50%;border:2px solid #fff;background:'+c;
+b.onclick=()=>{
+$(id).value=c;
+$(id).dispatchEvent(new Event('input'));
+};
+row.append(b);
 });
-$('save').onclick=async()=>{const t={};Object.keys(def).forEach(k=>t[k]=$(k).value);try{await db.doc('trees/'+treeId).update(t);say('Saved!')}catch(e){fail(e)}};
-$('share').onclick=()=>{const l=location.origin+location.pathname+'?tree='+treeId;navigator.clipboard.writeText(l).then(()=>say('Link copied!'),()=>say(l))};
-$('setdate').onclick=async()=>{const d=new Date($('date').value);if(isNaN(d))return;try{await db.doc('settings/main').set({openAt:d});say('Date saved!')}catch(e){fail(e)}};
-</script></body></html>
+$(id).parentElement.after(row);
+});
+
+$('save').onclick=async()=>{
+const t={};
+Object.keys(def).forEach(k=>t[k]=$(k).value);
+try{
+await db.doc('trees/'+treeId).update(t);
+say('Saved!');
+}catch(e){fail(e);}
+};
+
+$('share').onclick=async()=>{
+if(!treeId||!owner){
+say('Log in to your own tree before sharing it.');
+return;
+}
+const link=location.origin+location.pathname+'?tree='+encodeURIComponent(treeId);
+const field=$('sharelink');
+field.hidden=true;
+field.value=link;
+try{
+if(!navigator.clipboard||!window.isSecureContext)throw new Error('Clipboard API unavailable');
+await navigator.clipboard.writeText(link);
+say('Link copied! Paste it into a message to share your tree.');
+}catch(err){
+let copied=false;
+try{
+field.hidden=false;
+field.focus();
+field.select();
+field.setSelectionRange(0,field.value.length);
+copied=document.execCommand('copy');
+}catch(copyErr){copied=false;}
+if(copied){
+field.hidden=true;
+say('Link copied! Paste it into a message to share your tree.');
+}else{
+field.hidden=false;
+field.focus();
+field.select();
+say('Automatic copy was blocked. Your link is selected below — press Ctrl+C to copy it.');
+}
+}
+};
+
+$('setdate').onclick=async()=>{
+const d=new Date($('date').value);
+if(isNaN(d))return;
+try{
+await db.doc('settings/main').set({openAt:d});
+say('Date saved!');
+}catch(e){fail(e);}
+};
+</script>
+</body>
+</html>
